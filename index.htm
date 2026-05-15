@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Kind of Boyfriend Are You, Actually?</title>
+<meta name="description" content="10 questions. 5 animals. Be honest. Find out what kind of boyfriend you really are.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="What Kind of Boyfriend Are You, Actually?">
+<meta property="og:description" content="10 questions. 5 animals. Be honest. A personality quiz.">
+<meta property="og:image" content="https://batchcrumbcdn.com/cdn/tenants/shiffs-cookies/images/product-0-1778867775338.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:alt" content="What Kind of Boyfriend Are You, Actually? A personality quiz featuring lobster, penguin, wolf, anglerfish, and bear.">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Kind of Boyfriend Are You, Actually?">
+<meta name="twitter:description" content="10 questions. 5 animals. Be honest.">
+<meta name="twitter:image" content="https://batchcrumbcdn.com/cdn/tenants/shiffs-cookies/images/product-0-1778867775338.webp">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #0f0f12;
+    color: #e8e8ec;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .quiz-wrap {
+    width: 100%;
+    max-width: 640px;
+    margin: auto;
+  }
+  .quiz-card {
+    background: #18181d;
+    border: 1px solid #2a2a32;
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.5);
+  }
+  @media (max-width: 480px) {
+    .quiz-card { padding: 24px 20px; border-radius: 16px; }
+  }
+  .progress-track {
+    height: 6px;
+    background: #25252e;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b8b, #ffa05c);
+    border-radius: 999px;
+    transition: width 380ms cubic-bezier(.4,0,.2,1);
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #8a8a96;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .meta .tag {
+    background: #25252e;
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: #b8b8c4;
+  }
+  .question {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 24px 0;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 480px) {
+    .question { font-size: 19px; }
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    text-align: left;
+    background: #1f1f26;
+    border: 1.5px solid #2a2a32;
+    border-radius: 12px;
+    padding: 15px 16px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #e8e8ec;
+    cursor: pointer;
+    transition: all 160ms ease;
+    font-family: inherit;
+  }
+  .option:hover {
+    border-color: #ff6b8b;
+    background: #25252e;
+    transform: translateY(-1px);
+  }
+  .option:active { transform: translateY(0); }
+  .option.selected {
+    border-color: #ff6b8b;
+    background: rgba(255, 107, 139, 0.08);
+  }
+  .nav {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 160ms ease;
+  }
+  .btn-back {
+    background: transparent;
+    color: #8a8a96;
+  }
+  .btn-back:hover:not(:disabled) { color: #e8e8ec; }
+  .btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+  .btn-primary {
+    background: #ffffff;
+    color: #0f0f12;
+  }
+  .btn-primary:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+  }
+  .btn-primary:not(:disabled):hover {
+    background: #ff6b8b;
+    color: #ffffff;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: #e8e8ec;
+    border: 1.5px solid #2a2a32;
+  }
+  .btn-secondary:hover {
+    border-color: #ff6b8b;
+    color: #ff6b8b;
+  }
+  .share-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 15px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .share-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #25252e;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 240ms ease;
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    border: 1px solid #2a2a32;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Intro */
+  .intro-hero {
+    font-size: 56px;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+  .intro-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 8px 0 14px 0;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  @media (max-width: 480px) {
+    .intro-title { font-size: 26px; }
+    .intro-hero { font-size: 44px; }
+  }
+  .intro-sub {
+    color: #b8b8c4;
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+  .animal-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 20px 0 24px 0;
+  }
+  .animal-pip {
+    text-align: center;
+    padding: 12px 4px;
+    background: #1f1f26;
+    border-radius: 10px;
+    font-size: 10px;
+    color: #8a8a96;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .animal-pip .emoji { font-size: 22px; display: block; margin-bottom: 3px; }
+  .start-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 15px;
+  }
+  .center { text-align: center; }
+  .privacy {
+    font-size: 12px;
+    color: #6a6a76;
+    margin-top: 16px;
+  }
+
+  /* Result */
+  .result-emoji {
+    font-size: 96px;
+    line-height: 1;
+    margin-bottom: 8px;
+    animation: pop 600ms cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop {
+    0% { transform: scale(0.3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes fadeUp {
+    0% { transform: translateY(8px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  .result-animal {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #ff6b8b;
+    margin-bottom: 6px;
+    animation: fadeUp 500ms ease 200ms both;
+  }
+  .result-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 18px 0;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    animation: fadeUp 500ms ease 300ms both;
+  }
+  @media (max-width: 480px) {
+    .result-title { font-size: 24px; }
+  }
+  .result-blurb {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #d0d0d8;
+    margin-bottom: 20px;
+    text-align: left;
+    animation: fadeUp 500ms ease 400ms both;
+  }
+  .result-points {
+    background: #1f1f26;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    text-align: left;
+    animation: fadeUp 500ms ease 500ms both;
+  }
+  .result-points h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8a8a96;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+  }
+  .result-points ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d0d0d8;
+  }
+  .result-points li { margin-bottom: 8px; }
+  .result-points li:last-child { margin-bottom: 0; }
+  .scoreboard {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 20px 0;
+    animation: fadeUp 500ms ease 600ms both;
+  }
+  .score-pip {
+    text-align: center;
+    padding: 10px 4px;
+    background: #1f1f26;
+    border-radius: 10px;
+    font-size: 10px;
+    color: #8a8a96;
+    transition: all 200ms ease;
+    font-weight: 600;
+  }
+  .score-pip.winner {
+    background: rgba(255, 107, 139, 0.12);
+    border: 1.5px solid #ff6b8b;
+    color: #ff6b8b;
+  }
+  .score-pip .emoji { font-size: 20px; display: block; margin-bottom: 2px; }
+  .score-pip .count {
+    font-weight: 800;
+    color: #ffffff;
+    font-size: 16px;
+    display: block;
+    margin: 2px 0;
+  }
+  .score-pip.winner .count { color: #ff6b8b; }
+
+  /* Other animals section */
+  .others-section {
+    margin-top: 28px;
+    animation: fadeUp 500ms ease 700ms both;
+  }
+  .others-header {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8a8a96;
+    margin: 0 0 12px 0;
+    font-weight: 700;
+  }
+  .other-card {
+    background: #1f1f26;
+    border: 1px solid #2a2a32;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .other-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 160ms ease;
+  }
+  .other-card-header:hover {
+    background: #25252e;
+  }
+  .other-card-emoji {
+    font-size: 26px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .other-card-meta {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+  }
+  .other-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.01em;
+  }
+  .other-card-tag {
+    font-size: 12px;
+    color: #8a8a96;
+    margin-top: 2px;
+  }
+  .other-card-chevron {
+    color: #8a8a96;
+    font-size: 14px;
+    transition: transform 250ms ease;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .other-card.open .other-card-chevron {
+    transform: rotate(180deg);
+  }
+  .other-card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 320ms ease;
+  }
+  .other-card.open .other-card-body {
+    max-height: 600px;
+  }
+  .other-card-body-inner {
+    padding: 0 16px 16px 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d0d0d8;
+    text-align: left;
+  }
+  .other-card-body-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+  }
+  .restart-spacer {
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="quiz-wrap">
+  <div id="card" class="quiz-card"></div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const ANIMALS = {
+  lobster: {
+    emoji: "🦞",
+    name: "Lobster",
+    tag: "Mates for life",
+    title: "You're all the way in — and you're still you.",
+    blurb: "Lobsters pick a partner and stick. Here's the part most people miss though: lobsters still have their own claws, their own shell, their own life on the ocean floor. You picked her, and you'd pick her again tomorrow. You're not afraid to disagree with her. You're kind to her when nobody's watching. That's not luck — that's character. Stay this guy.",
+    points: [
+      "Keep doing the thing where you're the same kid in public and in private. That's the whole game.",
+      "When you disagree with her, you say so. Don't lose that — it's why this works.",
+      "At 14, this isn't about figuring out forever. It's about practicing being someone worth dating. You're practicing well."
+    ]
+  },
+  penguin: {
+    emoji: "🐧",
+    name: "Penguin",
+    tag: "Brings the pebble",
+    title: "You show up, on purpose.",
+    blurb: "Penguins court their partner by finding the perfect pebble and presenting it. Corny? Sure. But it means you're thoughtful. You make moves on purpose, not by accident. You're not perfect — but you're trying, and she can tell. The thing to watch: don't make every gesture a Big Gesture. Sometimes just being normal and chill is the gift.",
+    points: [
+      "You're intentional, which is rare at 14. Most guys are reactive. Keep being deliberate.",
+      "Trying hard is great. Trying TOO hard can get exhausting for both of you. Let some moments just be moments.",
+      "You're growing into a good partner. That muscle gets stronger with reps."
+    ]
+  },
+  wolf: {
+    emoji: "🐺",
+    name: "Wolf",
+    tag: "Loyal to the pack",
+    title: "She matters. So does everything else.",
+    blurb: "Wolves are fiercely loyal — but their pack is bigger than one person. You haven't disappeared into her. Your boys still see you. Your hobbies still exist. Your family knows what's going on in your life. Honestly? At 14, this is one of the healthiest outcomes possible. The risk is that \"independent\" can tip into \"distant.\" Make sure she knows she's actually in the pack, not just nearby.",
+    points: [
+      "Having your own life is a strength, not a flaw. Don't let anyone guilt you out of it.",
+      "Quick check: does she know she matters to you, or does she have to guess?",
+      "Friendships and family don't pause for a girlfriend. You've got that right."
+    ]
+  },
+  anglerfish: {
+    emoji: "🎣",
+    name: "Anglerfish",
+    tag: "Fused in",
+    title: "Heads up — you might be losing yourself in this.",
+    blurb: "Real fact: male anglerfish bite onto the female and slowly merge into her until they're literally part of her body. Wild. The metaphor: you might be doing too much. Dropped hobbies, fewer friends, agreeing with stuff you don't actually agree with, avoiding any conflict because making her upset feels unbearable. None of this makes you a bad boyfriend. But you're shrinking, and that's not love — that's fear of losing her dressed up as love.",
+    points: [
+      "Pick one thing you used to love that's faded. Do it this week. Without her. It's not betrayal.",
+      "Try disagreeing with her about something small this week. The world won't end.",
+      "If you can't be honest with her, you're being a yes-man with feelings — not her boyfriend. She deserves the real you. And you deserve to still be you."
+    ]
+  },
+  bear: {
+    emoji: "🐻",
+    name: "Bear",
+    tag: "Only when I'm in the mood",
+    title: "She might be way more invested than you are.",
+    blurb: "Bears do their own thing for months, show up when they want, then hibernate. If that's where you are, fine — but check whether she signed up for the same thing. If you're cool and she's all-in, somebody's about to get hurt, and it's probably going to be her. This isn't a \"you're a bad person\" result. It's a \"be honest about what you actually want\" result.",
+    points: [
+      "Honest question: do you like HER, or do you like having a girlfriend? Real answer only.",
+      "If the energy isn't matched, the kind move is to say so — not to coast.",
+      "Being kind to her when nobody's watching is the test. Take a look at how you're doing on that one."
+    ]
+  }
+};
+
+const QUESTIONS = [
+  {
+    theme: "Why am I in this?",
+    q: "Real talk: if all your friends suddenly forgot you were dating her, would you still be just as into it?",
+    options: [
+      { t: "Yeah. They aren't the reason I like her.", a: "lobster" },
+      { t: "Mostly yes. Though it's nice when people know.", a: "wolf" },
+      { t: "Honestly? Some of the fun IS that people know.", a: "bear" },
+      { t: "Hard to picture — my whole social life is her.", a: "anglerfish" }
+    ]
+  },
+  {
+    theme: "Friends vs. her",
+    q: "Saturday night. The boys are doing something dumb at someone's house. She texts \"wyd 🥺\". You:",
+    options: [
+      { t: "\"With the boys, call you when I'm home\" — and you do.", a: "lobster" },
+      { t: "Tell her you'll catch up tomorrow, you're with your guys.", a: "wolf" },
+      { t: "Find a reason to leave the boys and head to her.", a: "anglerfish" },
+      { t: "See it, don't reply, deal with it later.", a: "bear" }
+    ]
+  },
+  {
+    theme: "Am I still me?",
+    q: "That hobby/sport/game you were obsessed with before her — where's it at now?",
+    options: [
+      { t: "Still mine. She knows it matters.", a: "lobster" },
+      { t: "Honestly stronger. She makes me want to be on my game.", a: "penguin" },
+      { t: "Faded. We hang out a lot.", a: "anglerfish" },
+      { t: "Still there when I'm in the mood. She fits in around it.", a: "bear" }
+    ]
+  },
+  {
+    theme: "Space",
+    q: "You need a weekend off — family stuff, mental reset, whatever. Three days low contact. Realistically:",
+    options: [
+      { t: "She gets it. Catch up Monday.", a: "lobster" },
+      { t: "A little weird about it, but it's fine.", a: "penguin" },
+      { t: "Becomes a whole thing. Multiple conversations. Maybe tears.", a: "anglerfish" },
+      { t: "She wouldn't even notice.", a: "bear" }
+    ]
+  },
+  {
+    theme: "Her character",
+    q: "How does she treat people who can't do anything for her? Waiters, middle schoolers, her little sister?",
+    options: [
+      { t: "Just as kind to everyone. Part of why I like her.", a: "lobster" },
+      { t: "Good person — has moments, but she's working on them.", a: "wolf" },
+      { t: "Honestly... I've never paid attention.", a: "bear" },
+      { t: "Not great sometimes. I don't say anything.", a: "anglerfish" }
+    ]
+  },
+  {
+    theme: "My character",
+    q: "Be honest. Are you the same kid to her when nobody's watching as you are in public?",
+    options: [
+      { t: "Same kid, same energy.", a: "lobster" },
+      { t: "Mostly. Trying to be better on cranky days.", a: "penguin" },
+      { t: "Public me is nicer than private me.", a: "bear" },
+      { t: "She gets way more patience than my actual friends do.", a: "anglerfish" }
+    ]
+  },
+  {
+    theme: "Pressure",
+    q: "Have you done anything — physically, socially, or online — that you wouldn't have done if you weren't trying to keep her?",
+    options: [
+      { t: "No. I'd be doing the same things either way.", a: "lobster" },
+      { t: "Not really. We move at the same pace.", a: "penguin" },
+      { t: "Yeah... probably. There've been moments.", a: "anglerfish" },
+      { t: "Honestly I do whatever I want — she deals.", a: "bear" }
+    ]
+  },
+  {
+    theme: "Disagreement",
+    q: "You disagree with her on something small. Movie, plan, opinion. What actually happens?",
+    options: [
+      { t: "Argue like normal people. Move on in 10 minutes.", a: "lobster" },
+      { t: "Talk it out. Sometimes she's right, sometimes I am.", a: "penguin" },
+      { t: "I cave. Her being upset feels worse than just agreeing.", a: "anglerfish" },
+      { t: "I tune out when she gets worked up.", a: "bear" }
+    ]
+  },
+  {
+    theme: "The little brother test",
+    q: "Picture your little brother dating someone, and treating her exactly how you treat your girlfriend. You'd be:",
+    options: [
+      { t: "Genuinely proud of him.", a: "lobster" },
+      { t: "Mostly good. Some pointers.", a: "penguin" },
+      { t: "Worried. I'd pull him aside — he's lost himself.", a: "anglerfish" },
+      { t: "I'd tell him to actually show up or let her go.", a: "bear" }
+    ]
+  },
+  {
+    theme: "The gut check",
+    q: "She breaks up with you tomorrow. No warning, no reason. Your honest gut reaction is:",
+    options: [
+      { t: "Heartbroken. I'd miss HER, specifically.", a: "lobster" },
+      { t: "Hurt, but I'd be okay. I've got my people.", a: "wolf" },
+      { t: "I wouldn't know what to do with myself. My whole life is her.", a: "anglerfish" },
+      { t: "Sad about losing a girlfriend more than sad about losing her.", a: "bear" }
+    ]
+  }
+];
+
+function shuffleArray(arr) {
+  const shuffled = [...arr];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+function buildShuffledQuestions() {
+  return QUESTIONS.map(q => ({
+    ...q,
+    options: shuffleArray(q.options)
+  }));
+}
+
+const state = {
+  screen: "intro",
+  qIdx: 0,
+  shuffledQuestions: buildShuffledQuestions(),
+  answers: new Array(QUESTIONS.length).fill(null)
+};
+
+const card = document.getElementById("card");
+
+function render() {
+  if (state.screen === "intro") return renderIntro();
+  if (state.screen === "quiz") return renderQuiz();
+  if (state.screen === "result") return renderResult();
+}
+
+function renderIntro() {
+  card.innerHTML = `
+    <div class="center">
+      <div class="intro-hero">🦞 🐧 🐺 🎣 🐻</div>
+      <h1 class="intro-title">What Kind of Boyfriend Are You, Actually?</h1>
+      <p class="intro-sub">
+        10 questions. No right answers. The trick is being honest — even on the ones that sting a little.
+        You'll get matched with an animal that says something about how you actually show up.
+      </p>
+      <div class="animal-row">
+        ${Object.entries(ANIMALS).map(([k, a]) => `
+          <div class="animal-pip">
+            <span class="emoji">${a.emoji}</span>
+            ${a.name}
+          </div>
+        `).join("")}
+      </div>
+      <button class="btn btn-primary start-btn" id="start">Start →</button>
+      <div class="privacy">For your eyes only. Nothing gets saved or sent.</div>
+    </div>
+  `;
+  document.getElementById("start").onclick = () => {
+    state.screen = "quiz";
+    state.qIdx = 0;
+    render();
+  };
+}
+
+function renderQuiz() {
+  const q = state.shuffledQuestions[state.qIdx];
+  const pct = (state.qIdx / QUESTIONS.length) * 100;
+  const selected = state.answers[state.qIdx];
+
+  card.innerHTML = `
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="meta">
+      <span>Question ${state.qIdx + 1} of ${QUESTIONS.length}</span>
+      <span class="tag">${q.theme}</span>
+    </div>
+    <h2 class="question">${q.q}</h2>
+    <div class="options">
+      ${q.options.map((opt, i) => `
+        <button class="option ${selected === i ? "selected" : ""}" data-idx="${i}">
+          ${opt.t}
+        </button>
+      `).join("")}
+    </div>
+    <div class="nav">
+      <button class="btn btn-back" id="back" ${state.qIdx === 0 ? "disabled" : ""}>← Back</button>
+      <button class="btn btn-primary" id="next" ${selected === null ? "disabled" : ""}>
+        ${state.qIdx === QUESTIONS.length - 1 ? "See my result →" : "Next →"}
+      </button>
+    </div>
+  `;
+
+  document.querySelectorAll(".option").forEach(el => {
+    el.onclick = () => {
+      state.answers[state.qIdx] = parseInt(el.dataset.idx);
+      render();
+    };
+  });
+  document.getElementById("back").onclick = () => {
+    if (state.qIdx > 0) { state.qIdx--; render(); }
+  };
+  document.getElementById("next").onclick = () => {
+    if (state.answers[state.qIdx] === null) return;
+    if (state.qIdx < QUESTIONS.length - 1) {
+      state.qIdx++;
+      render();
+    } else {
+      state.screen = "result";
+      render();
+    }
+  };
+}
+
+function computeResult() {
+  const tally = { lobster: 0, penguin: 0, wolf: 0, anglerfish: 0, bear: 0 };
+  state.answers.forEach((ans, i) => {
+    if (ans !== null) {
+      const animal = state.shuffledQuestions[i].options[ans].a;
+      tally[animal]++;
+    }
+  });
+  // Tiebreak: lobster > penguin > wolf > anglerfish > bear (healthier reads win ties)
+  const order = ["lobster", "penguin", "wolf", "anglerfish", "bear"];
+  let winner = order[0];
+  let maxCount = -1;
+  order.forEach(a => {
+    if (tally[a] > maxCount) {
+      maxCount = tally[a];
+      winner = a;
+    }
+  });
+  return { winner, tally };
+}
+
+function renderResult() {
+  const { winner, tally } = computeResult();
+  const a = ANIMALS[winner];
+  const order = ["lobster", "penguin", "wolf", "anglerfish", "bear"];
+  const others = order.filter(k => k !== winner);
+
+  card.innerHTML = `
+    <div class="center">
+      <div class="result-emoji">${a.emoji}</div>
+      <div class="result-animal">You're a ${a.name} — ${a.tag}</div>
+      <h1 class="result-title">${a.title}</h1>
+    </div>
+    <p class="result-blurb">${a.blurb}</p>
+    <div class="result-points">
+      <h4>The takeaway</h4>
+      <ul>
+        ${a.points.map(p => `<li>${p}</li>`).join("")}
+      </ul>
+    </div>
+    <div class="scoreboard">
+      ${Object.entries(ANIMALS).map(([k, an]) => `
+        <div class="score-pip ${k === winner ? "winner" : ""}">
+          <span class="emoji">${an.emoji}</span>
+          <span class="count">${tally[k]}</span>
+          ${an.name}
+        </div>
+      `).join("")}
+    </div>
+    <div class="others-section">
+      <h4 class="others-header">What the others mean</h4>
+      ${others.map(k => {
+        const o = ANIMALS[k];
+        return `
+          <div class="other-card" data-key="${k}">
+            <div class="other-card-header">
+              <span class="other-card-emoji">${o.emoji}</span>
+              <div class="other-card-meta">
+                <div class="other-card-name">${o.name} — ${o.tag}</div>
+                <div class="other-card-tag">${o.title}</div>
+              </div>
+              <span class="other-card-chevron">⌄</span>
+            </div>
+            <div class="other-card-body">
+              <div class="other-card-body-inner">
+                ${o.blurb}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+    <button class="btn btn-primary start-btn restart-spacer" id="restart">Take it again</button>
+    <button class="btn btn-secondary share-btn" id="share">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+        <polyline points="16 6 12 2 8 6"></polyline>
+        <line x1="12" y1="2" x2="12" y2="15"></line>
+      </svg>
+      Share this quiz
+    </button>
+  `;
+
+  document.querySelectorAll(".other-card-header").forEach(header => {
+    header.onclick = () => {
+      header.parentElement.classList.toggle("open");
+    };
+  });
+
+  document.getElementById("restart").onclick = () => {
+    state.screen = "intro";
+    state.qIdx = 0;
+    state.shuffledQuestions = buildShuffledQuestions();
+    state.answers = new Array(QUESTIONS.length).fill(null);
+    render();
+  };
+
+  document.getElementById("share").onclick = shareQuiz;
+}
+
+async function shareQuiz() {
+  const shareData = {
+    title: "What Kind of Boyfriend Are You, Actually?",
+    text: "Take this quiz — you get matched with an animal 🦞🐧🐺🎣🐻",
+    url: window.location.href
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (err) {
+      if (err.name !== "AbortError") {
+        fallbackShare();
+      }
+    }
+  } else {
+    fallbackShare();
+  }
+}
+
+async function fallbackShare() {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    showToast("Link copied");
+  } catch (err) {
+    showToast("Couldn't copy — long-press to share");
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => {
+    t.classList.remove("show");
+  }, 2200);
+}
+
+render();
+</script>
+</body>
+</html>
